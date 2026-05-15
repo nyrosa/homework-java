@@ -1,5 +1,7 @@
 package mvc.model;
 
+import mvc.exception.UserNotFoundException;
+
 import java.util.List;
 
 public class UserDao {
@@ -12,7 +14,7 @@ public class UserDao {
         return UserDatabase.users.stream()
                 .filter(u -> u.getUuid().equals(uuid))
                 .findFirst()
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new UserNotFoundException("User not found with UUID: " + uuid));
     }
 
     public User save(User user) {

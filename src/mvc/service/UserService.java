@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface UserService {
 
-    UserResponseDto createUser(CreateUserDto createUserDto);
+    UserResponseDto createdUser(CreateUserDto createUserDto);
     List<UserResponseDto> getAllUser();
     UserResponseDto getUserByUuid(String uuid);
     UserResponseDto updateUserByUuid(String uuid, UpdateRequestDto updateRequestDto);
